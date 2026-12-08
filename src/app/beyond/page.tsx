@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { beyondHobbies, site } from "@/data/content";
 import { videoAssignments } from "@/data/video-assignments";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { CinematicVideo } from "@/components/ui/CinematicVideo";
+import { Button } from "@/components/ui/Button";
 import { imagesOnly, mediaByCategory, mediaByPathPrefix } from "@/lib/media";
 import {
   featuredPcBuildImages,
@@ -28,6 +29,8 @@ function HobbyGallery({
   heroPosition,
   images,
   videos,
+  externalUrl,
+  externalLabel,
 }: {
   id: string;
   title: string;
@@ -44,6 +47,8 @@ function HobbyGallery({
     poster?: string;
     autoPlayWhenVisible?: boolean;
   }[];
+  externalUrl?: string;
+  externalLabel?: string;
 }) {
   const gallery = images.filter((m) => m.src !== heroSrc);
 
@@ -52,6 +57,15 @@ function HobbyGallery({
       <p className="chapter-label">{theme}</p>
       <h2 className="mt-3 font-display text-3xl text-mist sm:text-4xl">{title}</h2>
       <p className="prose-brand mt-4 max-w-2xl">{description}</p>
+
+      {externalUrl && (
+        <div className="mt-6">
+          <Button href={externalUrl} variant="gold" external>
+            {externalLabel ?? "Visit site"}
+            <ExternalLink size={16} />
+          </Button>
+        </div>
+      )}
 
       <MediaImage
         src={heroSrc}
@@ -172,6 +186,8 @@ export default function BeyondPage() {
                 hobby.id as keyof typeof videoAssignments.beyond
               ]
             }
+            externalUrl={hobby.externalUrl}
+            externalLabel={hobby.externalLabel}
           />
         ))}
       </div>

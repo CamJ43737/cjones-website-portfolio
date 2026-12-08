@@ -789,8 +789,11 @@ export function formatHobbyInterestIntent(question: string): string {
     q.includes("photography") &&
     (q.includes("like") || q.includes("enjoy") || q.includes("hobby"))
   ) {
+    const photoSite = cameronKnowledge.contact.photography;
     return withFollowUp(
-      `Yes. Photography is one of Cameron’s creative outlets — ${firstSentence(photo.description)} Theme: ${photo.theme}.`,
+      `Yes. Photography is one of Cameron’s creative outlets — ${firstSentence(photo.description)} Theme: ${photo.theme}.${
+        photoSite ? ` Explore more at ${photoSite}.` : ""
+      }`,
       "I can also share his PC building or fishing interests.",
     );
   }
@@ -846,8 +849,11 @@ export function formatCollaborationServicesIntent(question: string): string {
   }
 
   if (q.includes("photo")) {
+    const photoSite = c.photography
+      ? ` His photography portfolio is at ${c.photography}.`
+      : "";
     return withFollowUp(
-      `Yes. ${firstSentence(photo?.description ?? "Cameron practices photography as a creative craft.")} Reach out via ${c.email} if you’d like to collaborate.`,
+      `Yes. ${firstSentence(photo?.description ?? "Cameron practices photography as a creative craft.")}${photoSite} Reach out via ${c.email} if you’d like to collaborate.`,
       "",
     );
   }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { beyondHobbies } from "@/data/content";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
@@ -18,8 +18,11 @@ export function BeyondTheLab() {
         {beyondHobbies.map((hobby, index) => (
           <Reveal key={hobby.id} delay={Math.min(index * 0.05, 0.2)}>
             <article className="group overflow-hidden rounded-[1.5rem] border border-white/[0.1] bg-charcoal/35 shadow-glass backdrop-blur-xl transition duration-500 hover:border-tuskegee-gold/35 hover:shadow-gold">
-              <Link href={`/beyond#${hobby.id}`} className="grid lg:grid-cols-12">
-                <div className="relative min-h-[220px] lg:col-span-6 lg:min-h-[320px]">
+              <div className="grid lg:grid-cols-12">
+                <Link
+                  href={`/beyond#${hobby.id}`}
+                  className="relative min-h-[220px] lg:col-span-6 lg:min-h-[320px]"
+                >
                   <div className="absolute inset-0 flex items-center justify-center bg-obsidian/70 p-3 sm:p-4">
                     <MediaImage
                       src={hobby.coverSrc}
@@ -29,7 +32,7 @@ export function BeyondTheLab() {
                       className="h-full w-full"
                     />
                   </div>
-                </div>
+                </Link>
 
                 <div className="relative flex flex-col justify-center px-6 py-8 sm:px-9 sm:py-10 lg:col-span-6 lg:px-10">
                   <p className="chapter-label">{hobby.eyebrow}</p>
@@ -39,12 +42,28 @@ export function BeyondTheLab() {
                   <p className="mt-4 max-w-measure text-sm leading-relaxed text-ink-200 sm:text-base">
                     {hobby.description}
                   </p>
-                  <p className="mt-8 inline-flex items-center gap-2 text-sm text-mist transition group-hover:text-tuskegee-gold">
-                    Open gallery
-                    <ArrowUpRight size={16} />
-                  </p>
+                  <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <Link
+                      href={`/beyond#${hobby.id}`}
+                      className="inline-flex items-center gap-2 text-sm text-mist transition hover:text-tuskegee-gold"
+                    >
+                      Open gallery
+                      <ArrowUpRight size={16} />
+                    </Link>
+                    {hobby.externalUrl && (
+                      <a
+                        href={hobby.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm text-tuskegee-gold transition hover:text-tuskegee-bright"
+                      >
+                        {hobby.externalLabel ?? "Visit site"}
+                        <ExternalLink size={15} />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </Link>
+              </div>
             </article>
           </Reveal>
         ))}

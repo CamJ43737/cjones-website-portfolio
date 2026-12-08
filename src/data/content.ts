@@ -12,7 +12,7 @@ export const site = {
   graduation: "December 2026",
   linkedin: "https://linkedin.com/in/cameron-jones-5855311b9",
   github: "https://github.com/CamJ43737",
-  photography: "https://www.canva.com",
+  photography: "https://cameronjonesportfolio.my.canva.site/",
   resumePath: "/resume/Cameron_Jones_Resume.pdf",
   resumeAlt: "/resume/cjones-cv-resume.pdf",
 };
@@ -833,6 +833,9 @@ export type BeyondHobby = {
   coverSrc: string;
   coverPosition?: string;
   coverFit?: "cover" | "contain";
+  /** Optional dedicated site (e.g. photography portfolio). */
+  externalUrl?: string;
+  externalLabel?: string;
 };
 
 export const beyondHobbies: BeyondHobby[] = [
@@ -855,6 +858,8 @@ export const beyondHobbies: BeyondHobby[] = [
     coverSrc: "/images/08_Photography/general/cameron-the-photographer1.jpg",
     coverPosition: "50% 40%",
     coverFit: "contain",
+    externalUrl: "https://cameronjonesportfolio.my.canva.site/",
+    externalLabel: "Visit photography portfolio",
   },
   {
     id: "fishing",
